@@ -29,13 +29,13 @@ export function ServicesOverview() {
           {SERVICES.map((service) => (
             <StaggerItem key={service.id}>
               <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-[#E5E7EB] bg-white transition-colors duration-300 hover:border-[#011B4C]">
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-white border-b border-[#E5E7EB]">
                   <Image
                     src={service.imageSrc}
                     alt={service.imageAlt}
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="object-contain p-3 transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
 

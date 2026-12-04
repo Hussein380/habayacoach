@@ -70,9 +70,9 @@ export const SERVICES: ServiceItem[] = [
       "Convenient branch access points in town centres",
       "Direct assistance via phone or WhatsApp for travel enquiries",
     ],
-    imageSrc: "/images/shuttle-interior.jpg",
+    imageSrc: "/images/habaya-probox.jpg",
     imageAlt:
-      "Modern passenger shuttle van with open sliding door showing clean seating",
+      "HABAYA branded white Toyota Probox passenger shuttle vehicle",
     ctaLabel: "Enquire About Shuttle Travel",
     enquiryType: "Shuttle",
   },
@@ -89,13 +89,40 @@ export const SERVICES: ServiceItem[] = [
       "Accessible town centre branches for senders and recipients",
       "Clear communication directly with branch support",
     ],
-    imageSrc: "/images/parcel-logistics.jpg",
+    imageSrc: "/images/habaya-canter.jpg",
     imageAlt:
-      "Neatly packed parcels ready for dispatch on a clean branch logistics counter",
+      "HABAYA branded white Canter logistics truck for parcel transport",
     ctaLabel: "Enquire About Parcel Services",
     enquiryType: "Parcel",
   },
 ];
+
+export const VEHICLE_SHOWCASE = [
+  {
+    id: "matatu",
+    title: "Kenyan Shuttle Matatu",
+    role: "Passenger Shuttle Services",
+    imageSrc: "/images/habaya-shuttle-matatu.jpg",
+    imageAlt: "HABAYA branded Kenyan passenger shuttle matatu",
+    cover: true,
+  },
+  {
+    id: "probox",
+    title: "Toyota Probox",
+    role: "Passenger & Light Parcel Services",
+    imageSrc: "/images/habaya-probox.jpg",
+    imageAlt: "HABAYA branded white Toyota Probox vehicle",
+    cover: false,
+  },
+  {
+    id: "canter",
+    title: "Canter Logistics Truck",
+    role: "Parcel & Logistics Services",
+    imageSrc: "/images/habaya-canter.jpg",
+    imageAlt: "HABAYA branded white Canter logistics truck",
+    cover: false,
+  },
+] as const;
 
 export const WHY_CHOOSE_PILLARS: ValuePillar[] = [
   {

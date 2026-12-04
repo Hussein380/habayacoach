@@ -65,10 +65,10 @@ export function HeroSection() {
 
           <FadeInSection delay={0.1} direction="right" className="lg:col-span-6">
             <div className="overflow-hidden rounded-lg border border-[#E5E7EB] bg-white">
-              <div className="relative aspect-[16/10] w-full">
+              <div className="relative aspect-[4/3] w-full">
                 <Image
-                  src="/images/hero-shuttle.jpg"
-                  alt="Modern white passenger shuttle vehicle driving along a paved Kenyan road"
+                  src="/images/habaya-shuttle-matatu.jpg"
+                  alt="HABAYA branded Kenyan passenger shuttle matatu"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"

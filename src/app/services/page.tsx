@@ -41,17 +41,44 @@ export default function ServicesPage() {
                       isReversed ? "lg:order-2" : ""
                     }`}
                   >
-                    <div className="overflow-hidden rounded-lg border border-[#E5E7EB] bg-white">
-                      <div className="relative aspect-[4/3] w-full">
-                        <Image
-                          src={service.imageSrc}
-                          alt={service.imageAlt}
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 50vw"
-                          className="object-cover"
-                        />
+                    {service.id === "shuttle" ? (
+                      <div className="space-y-4">
+                        <div className="overflow-hidden rounded-lg border border-[#E5E7EB] bg-white">
+                          <div className="relative aspect-[4/3] w-full">
+                            <Image
+                              src="/images/habaya-shuttle-matatu.jpg"
+                              alt="HABAYA branded Kenyan passenger shuttle matatu"
+                              fill
+                              sizes="(max-width: 1024px) 100vw, 50vw"
+                              className="object-cover"
+                            />
+                          </div>
+                        </div>
+                        <div className="overflow-hidden rounded-lg border border-[#E5E7EB] bg-white">
+                          <div className="relative aspect-[4/3] w-full">
+                            <Image
+                              src="/images/habaya-probox.jpg"
+                              alt="HABAYA branded white Toyota Probox shuttle vehicle"
+                              fill
+                              sizes="(max-width: 1024px) 100vw, 50vw"
+                              className="object-contain p-3"
+                            />
+                          </div>
+                        </div>
                       </div>
-                    </div>
+                    ) : (
+                      <div className="overflow-hidden rounded-lg border border-[#E5E7EB] bg-white">
+                        <div className="relative aspect-[4/3] w-full">
+                          <Image
+                            src={service.imageSrc}
+                            alt={service.imageAlt}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 50vw"
+                            className="object-contain p-3"
+                          />
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   <div

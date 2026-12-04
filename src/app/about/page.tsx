@@ -10,7 +10,7 @@ import {
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
-import { ABOUT_CONTENT, BRANCH_LOCATIONS } from "@/data/site";
+import { ABOUT_CONTENT, BRANCH_LOCATIONS, VEHICLE_SHOWCASE } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -61,10 +61,10 @@ export default function AboutPage() {
 
             <FadeInSection delay={0.1} direction="right" className="lg:col-span-6">
               <div className="overflow-hidden rounded-lg border border-[#E5E7EB] bg-white">
-                <div className="relative aspect-[16/10] w-full">
+                <div className="relative aspect-[4/3] w-full">
                   <Image
-                    src="/images/hero-shuttle.jpg"
-                    alt="HABAYA passenger shuttle vehicle on a Kenyan highway"
+                    src="/images/habaya-shuttle-matatu.jpg"
+                    alt="HABAYA branded Kenyan passenger shuttle matatu"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
@@ -102,6 +102,46 @@ export default function AboutPage() {
                 </p>
               </article>
             </StaggerItem>
+          </StaggerGroup>
+        </div>
+      </section>
+
+      <section className="bg-white py-16 sm:py-20 border-b border-[#E5E7EB]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <FadeInSection className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#011B4C]">
+              Service Vehicles
+            </p>
+            <h2 className="font-heading mt-2.5 text-2xl font-bold tracking-tight text-[#0A0A0A] sm:text-3xl">
+              Shuttle &amp; Logistics Vehicles
+            </h2>
+            <p className="mt-3 text-base text-[#0A0A0A]">
+              Branded vehicles serving passenger travel and parcel transport across our locations.
+            </p>
+          </FadeInSection>
+
+          <StaggerGroup className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {VEHICLE_SHOWCASE.map((vehicle) => (
+              <StaggerItem key={vehicle.id}>
+                <article className="overflow-hidden rounded-lg border border-[#E5E7EB] bg-white">
+                  <div className="relative aspect-[4/3] w-full border-b border-[#E5E7EB] bg-white">
+                    <Image
+                      src={vehicle.imageSrc}
+                      alt={vehicle.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className={vehicle.cover ? "object-cover" : "object-contain p-3"}
+                    />
+                  </div>
+                  <div className="p-5">
+                    <h3 className="font-heading text-lg font-bold text-[#0A0A0A]">
+                      {vehicle.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-[#0A0A0A]">{vehicle.role}</p>
+                  </div>
+                </article>
+              </StaggerItem>
+            ))}
           </StaggerGroup>
         </div>
       </section>
