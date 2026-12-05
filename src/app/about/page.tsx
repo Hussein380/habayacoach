@@ -15,7 +15,23 @@ import { ABOUT_CONTENT, BRANCH_LOCATIONS, VEHICLE_SHOWCASE } from "@/data/site";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about HABAYA, a shuttle and logistics business providing passenger transportation and parcel services across Meru, Garissa and Maua.",
+    "Learn about HABAYA Shuttle & Logistics (Habaya Coach), providing passenger shuttle travel and parcel services between Meru and Garissa Town via Garissa Town (Uchumi Rd), Laare and Maua.",
+  keywords: [
+    "About HABAYA",
+    "Habaya Coach Kenya",
+    "Meru Garissa shuttle company",
+    "Garissa Uchumi Rd shuttle",
+    "Maua Laare logistics",
+  ],
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: "About HABAYA | Shuttle & Logistics",
+    description:
+      "Passenger shuttle transportation and parcel services connecting Meru, Laare, Maua and Garissa Town.",
+    url: "/about",
+  },
 };
 
 export default function AboutPage() {
@@ -26,6 +42,7 @@ export default function AboutPage() {
         title={ABOUT_CONTENT.heading}
         description="A shuttle and logistics business focused on connecting communities through passenger travel and parcel services."
         breadcrumbLabel="About Us"
+        breadcrumbPath="/about"
       />
 
       <section className="bg-white py-16 sm:py-20 lg:py-24">

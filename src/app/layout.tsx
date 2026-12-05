@@ -4,6 +4,13 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { MotionProvider } from "@/components/motion/MotionPrimitives";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { COMPANY } from "@/data/site";
+import {
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+  DEFAULT_OG_IMAGE,
+} from "@/lib/seo";
 import "./globals.css";
 
 const inter = localFont({
@@ -21,27 +28,67 @@ const spaceGrotesk = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(COMPANY.siteUrl),
   title: {
-    default: "HABAYA | Shuttle & Logistics",
-    template: "%s | HABAYA",
+    default:
+      "HABAYA | Shuttle & Parcel Logistics between Meru and Garissa Town",
+    template: "%s | HABAYA Shuttle & Logistics",
   },
   description:
-    "Your trusted partner for shuttle transportation and parcel delivery services connecting Meru, Garissa, Laare and Maua.",
+    "HABAYA (Habaya Coach) provides passenger shuttle services and parcel logistics between Meru and Garissa Town, with branches at Garissa Town (Uchumi Rd), Laare (Opp Equity) and Maua Town. Call 0720203435.",
   keywords: [
     "HABAYA",
-    "Kenyan shuttle",
-    "parcel logistics",
-    "Meru shuttle",
-    "Garissa shuttle",
-    "Maua shuttle",
-    "Laare parcel service",
+    "Habaya Coach",
+    "Habaya Shuttle",
+    "Habaya Logistics",
+    "Meru to Garissa shuttle",
+    "Garissa to Meru shuttle",
+    "Meru Garissa parcel delivery",
+    "Maua to Garissa shuttle",
+    "Laare to Garissa shuttle",
+    "Garissa Town Uchumi Rd shuttle",
+    "Laare Opp Equity shuttle",
+    "Maua Town parcel service",
+    "Kenya shuttle transport",
+    "Kenyan parcel logistics",
+    "Probox shuttle Meru",
+    "Canter parcel transport Kenya",
   ],
+  applicationName: "HABAYA",
+  category: "Transportation and Logistics",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
   openGraph: {
-    title: "HABAYA | Shuttle & Logistics",
+    title: "HABAYA | Shuttle & Parcel Logistics (Meru & Garissa Town)",
     description:
-      "Moving People. Connecting Businesses. Passenger shuttle transportation and parcel services across Meru, Garissa, Laare and Maua.",
+      "Passenger shuttle travel and parcel delivery between Meru and Garissa Town. Branches in Garissa Town (Uchumi Rd), Laare (Opp Equity) and Maua Town.",
+    url: COMPANY.siteUrl,
+    siteName: "HABAYA",
     type: "website",
     locale: "en_KE",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "HABAYA | Shuttle & Parcel Logistics",
+    description:
+      "Passenger shuttle transportation and parcel logistics connecting Meru, Maua, Laare and Garissa Town.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -73,6 +120,7 @@ export default function RootLayout({
         <link rel="manifest" href="/site.webmanifest" />
       </head>
       <body className="min-h-screen flex flex-col bg-white text-[#0A0A0A] antialiased">
+        <JsonLd data={[buildOrganizationSchema(), buildWebSiteSchema()]} />
         <MotionProvider>
           <a
             href="#main-content"

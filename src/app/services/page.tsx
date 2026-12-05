@@ -8,22 +8,45 @@ import {
   PageTransition,
 } from "@/components/motion/MotionPrimitives";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { COMPANY, SERVICES } from "@/data/site";
+import { buildServicesSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Our Services",
   description:
-    "Explore HABAYA Shuttle Services for passenger transportation and Parcel & Logistics through our branches in Meru, Laare and Maua.",
+    "HABAYA Shuttle Services and Parcel & Logistics between Meru and Garissa Town. Passenger matatu and Probox shuttles plus Canter parcel transport through Garissa Town (Uchumi Rd), Laare and Maua.",
+  keywords: [
+    "HABAYA Shuttle Services",
+    "HABAYA Parcel & Logistics",
+    "Meru to Garissa shuttle",
+    "Garissa parcel delivery",
+    "Maua to Garissa parcel",
+    "Laare parcel drop off",
+    "Probox shuttle Kenya",
+    "Canter cargo logistics",
+  ],
+  alternates: {
+    canonical: "/services",
+  },
+  openGraph: {
+    title: "Our Services | HABAYA Shuttle & Logistics",
+    description:
+      "Passenger shuttle services and branch parcel logistics operating between Meru and Garissa Town.",
+    url: "/services",
+  },
 };
 
 export default function ServicesPage() {
   return (
     <PageTransition>
+      <JsonLd data={buildServicesSchema()} />
       <PageHero
         eyebrow="What We Offer"
         title="Our Services"
         description="Passenger shuttle transportation and branch parcel logistics connecting Meru, Garissa, Laare and Maua."
         breadcrumbLabel="Our Services"
+        breadcrumbPath="/services"
       />
 
       <section className="bg-white py-16 sm:py-20 lg:py-24">

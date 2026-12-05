@@ -7,9 +7,12 @@ import type {
 
 export const COMPANY = {
   name: "HABAYA",
+  legalName: "HABAYA Shuttle & Logistics",
+  siteUrl: "https://habayacoach.co.ke",
   category: "Shuttle & Logistics",
   phoneDisplay: "0720203435",
   phoneHref: "tel:+254720203435",
+  phoneInternational: "+254720203435",
   whatsappNumber: "254720203435",
   shortDescription:
     "Providing passenger shuttle transportation and branch parcel services between Meru and Garissa Town, with branches in Garissa Town, Laare and Maua.",

@@ -14,6 +14,22 @@ export const metadata: Metadata = {
   title: "Contact Us",
   description:
     "Contact HABAYA Shuttle & Logistics on 0720203435 or Purity Baariu on 0105819846 via phone or WhatsApp, or visit our Garissa Town branch (Uchumi Rd) and Meru branches in Laare (Opp Equity) and Maua Town.",
+  keywords: [
+    "Contact HABAYA",
+    "HABAYA phone number 0720203435",
+    "Purity Baariu 0105819846",
+    "HABAYA WhatsApp enquiry",
+    "Garissa Meru shuttle booking enquiry",
+  ],
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: "Contact Us | HABAYA Shuttle & Logistics",
+    description:
+      "Call 0720203435 or 0105819846, or send a WhatsApp shuttle or parcel enquiry to HABAYA.",
+    url: "/contact",
+  },
 };
 
 interface ContactPageProps {
@@ -36,6 +52,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         title="Contact HABAYA"
         description="Reach us directly by phone or WhatsApp, or send your shuttle and parcel enquiry below."
         breadcrumbLabel="Contact"
+        breadcrumbPath="/contact"
       />
 
       <section className="bg-white py-16 sm:py-20 lg:py-24">

@@ -13,9 +13,25 @@ import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { BRANCH_LOCATIONS, COMPANY } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Locations",
+  title: "Branch Locations",
   description:
-    "Find HABAYA branches: Garissa Town (Uchumi Rd) and Meru branches in Laare (Opp Equity) and Maua Town. Contact 0720203435.",
+    "Visit HABAYA branches at Garissa Town (Uchumi Rd) and Meru branches in Laare (Opp Equity) and Maua Town. Call or WhatsApp 0720203435.",
+  keywords: [
+    "HABAYA locations",
+    "Habaya Garissa branch Uchumi Rd",
+    "Habaya Laare Opp Equity",
+    "Habaya Maua Town",
+    "Meru to Garissa shuttle stage",
+  ],
+  alternates: {
+    canonical: "/locations",
+  },
+  openGraph: {
+    title: "Branch Locations | HABAYA Shuttle & Logistics",
+    description:
+      "Garissa Town (Uchumi Rd), Laare (Opp Equity) and Maua Town branch contacts and WhatsApp links.",
+    url: "/locations",
+  },
 };
 
 export default function LocationsPage() {
@@ -26,6 +42,7 @@ export default function LocationsPage() {
         title="Our Locations"
         description="Connect with any of our branches for shuttle travel enquiries or parcel drop off and collection."
         breadcrumbLabel="Locations"
+        breadcrumbPath="/locations"
       />
 
       <section className="bg-white py-16 sm:py-20 lg:py-24">

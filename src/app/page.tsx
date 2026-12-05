@@ -5,11 +5,23 @@ import { ServicesOverview } from "@/components/sections/ServicesOverview";
 import { WhyChooseSection } from "@/components/sections/WhyChooseSection";
 import { LocationsPreview } from "@/components/sections/LocationsPreview";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "HABAYA | Shuttle & Logistics",
+  title:
+    "HABAYA | Shuttle & Parcel Logistics between Meru and Garissa Town",
   description:
-    "Your trusted partner for shuttle transportation and parcel delivery services connecting Meru, Garissa, Laare and Maua.",
+    "Trusted passenger shuttle transportation and parcel logistics operating between Meru and Garissa Town, with branches in Garissa Town (Uchumi Rd), Laare (Opp Equity) and Maua Town. Call 0720203435.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "HABAYA | Moving People. Connecting Businesses.",
+    description:
+      "Shuttle transportation and parcel delivery connecting Meru, Maua, Laare and Garissa Town.",
+    url: "/",
+    images: [DEFAULT_OG_IMAGE],
+  },
 };
 
 export default function HomePage() {
