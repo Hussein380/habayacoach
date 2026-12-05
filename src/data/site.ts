@@ -8,7 +8,7 @@ import type {
 export const COMPANY = {
   name: "HABAYA",
   legalName: "HABAYA Shuttle & Logistics",
-  siteUrl: "https://habayacoach.co.ke",
+  siteUrl: "https://www.habayacoach.co.ke",
   category: "Shuttle & Logistics",
   phoneDisplay: "0720203435",
   phoneHref: "tel:+254720203435",
