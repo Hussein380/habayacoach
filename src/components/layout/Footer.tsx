@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { MapPin, MessageSquare, Phone } from "lucide-react";
 import { HabayaLogo } from "@/components/brand/HabayaLogo";
-import { BRANCH_LOCATIONS, COMPANY, NAV_ITEMS } from "@/data/site";
+import { BRANCH_LOCATIONS, COMPANY, NAV_ITEMS, SECONDARY_CONTACT } from "@/data/site";
 import { buildWhatsAppUrl } from "@/lib/contact";
 
 export function Footer() {
@@ -16,23 +16,34 @@ export function Footer() {
             <p className="text-sm leading-relaxed text-white/85 max-w-sm">
               {COMPANY.shortDescription}
             </p>
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <a
-                href={COMPANY.phoneHref}
-                className="inline-flex items-center gap-2 rounded-md border border-white/25 px-3.5 py-2 text-sm font-medium text-white hover:bg-white/10 transition-colors"
-              >
-                <Phone className="h-4 w-4" aria-hidden="true" />
-                <span>{COMPANY.phoneDisplay}</span>
-              </a>
-              <a
-                href={buildWhatsAppUrl("Hello HABAYA, I would like to make an enquiry.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md bg-white px-3.5 py-2 text-sm font-semibold text-[#011B4C] hover:bg-white/90 transition-colors"
-              >
-                <MessageSquare className="h-4 w-4" aria-hidden="true" />
-                <span>WhatsApp</span>
-              </a>
+            <div className="pt-2 space-y-2.5">
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={COMPANY.phoneHref}
+                  className="inline-flex items-center gap-2 rounded-md border border-white/25 px-3.5 py-2 text-sm font-medium text-white hover:bg-white/10 transition-colors"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  <span>{COMPANY.phoneDisplay}</span>
+                </a>
+                <a
+                  href={buildWhatsAppUrl("Hello HABAYA, I would like to make an enquiry.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md bg-white px-3.5 py-2 text-sm font-semibold text-[#011B4C] hover:bg-white/90 transition-colors"
+                >
+                  <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+              <p className="text-xs text-white/85">
+                {SECONDARY_CONTACT.name}:{" "}
+                <a
+                  href={SECONDARY_CONTACT.phoneHref}
+                  className="font-semibold text-white hover:underline"
+                >
+                  {SECONDARY_CONTACT.phoneDisplay}
+                </a>
+              </p>
             </div>
           </div>
 
@@ -96,7 +107,9 @@ export function Footer() {
                     >
                       {branch.name}
                     </Link>
-                    <p className="text-xs text-white/75">{branch.address}</p>
+                    <p className="text-xs text-white/75">
+                      {branch.group}, {branch.address}
+                    </p>
                   </div>
                 </li>
               ))}

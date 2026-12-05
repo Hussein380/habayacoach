@@ -1,8 +1,11 @@
 import { COMPANY } from "@/data/site";
 import type { ContactFormErrors, ContactFormValues } from "@/types/habaya";
 
-export function buildWhatsAppUrl(message?: string): string {
-  const base = `https://wa.me/${COMPANY.whatsappNumber}`;
+export function buildWhatsAppUrl(
+  message?: string,
+  phoneNumber: string = COMPANY.whatsappNumber
+): string {
+  const base = `https://wa.me/${phoneNumber}`;
   if (!message || !message.trim()) {
     return base;
   }
@@ -43,7 +46,7 @@ export function validateContactForm(
     errors.phoneNumber = "Please enter your phone number.";
   } else if (!/^\+?\d{9,15}$/.test(cleanedPhone)) {
     errors.phoneNumber =
-      "Please enter a valid Kenyan or international phone number (e.g. 0720 203 435).";
+      "Please enter a valid Kenyan or international phone number (e.g. 0720203435).";
   }
 
   if (values.enquiryType !== "Shuttle" && values.enquiryType !== "Parcel") {

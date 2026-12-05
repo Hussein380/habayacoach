@@ -13,7 +13,7 @@ export function BranchCard({ branch }: BranchCardProps) {
         <div className="flex items-center gap-2 text-[#011B4C]">
           <MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />
           <span className="text-xs font-semibold uppercase tracking-[0.14em]">
-            Shuttle &amp; Parcel Branch
+            {branch.group}
           </span>
         </div>
 
@@ -29,7 +29,7 @@ export function BranchCard({ branch }: BranchCardProps) {
             </dd>
           </div>
           <div className="flex items-start justify-between gap-4">
-            <dt className="font-medium text-[#0A0A0A]">Phone</dt>
+            <dt className="font-medium text-[#0A0A0A]">Contact</dt>
             <dd className="font-semibold text-[#011B4C] text-right">
               <a
                 href={branch.phoneHref}

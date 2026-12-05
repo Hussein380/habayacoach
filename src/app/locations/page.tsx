@@ -15,7 +15,7 @@ import { BRANCH_LOCATIONS, COMPANY } from "@/data/site";
 export const metadata: Metadata = {
   title: "Locations",
   description:
-    "Find HABAYA branch locations in Meru and Garissa Town (Uchumi), Laare Branch (Opposite Equity Bank), and Maua Town. Call or WhatsApp 0720 203 435.",
+    "Find HABAYA branches: Garissa Town (Uchumi Rd) and Meru branches in Laare (Opp Equity) and Maua Town. Contact 0720203435.",
 };
 
 export default function LocationsPage() {

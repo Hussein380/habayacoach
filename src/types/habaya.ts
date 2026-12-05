@@ -7,6 +7,7 @@ export interface NavItem {
 
 export interface BranchLocation {
   id: string;
+  group: string;
   name: string;
   previewLabel: string;
   address: string;

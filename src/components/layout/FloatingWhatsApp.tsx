@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, MapPin, MessageCircle, X } from "lucide-react";
-import { BRANCH_LOCATIONS, COMPANY } from "@/data/site";
+import { BRANCH_LOCATIONS, COMPANY, SECONDARY_CONTACT } from "@/data/site";
 import { buildWhatsAppUrl } from "@/lib/contact";
 
 export function FloatingWhatsApp() {
@@ -92,7 +92,7 @@ export function FloatingWhatsApp() {
                         {branch.previewLabel}
                       </p>
                       <p className="text-xs text-[#0A0A0A] truncate">
-                        {branch.name}, {branch.phoneDisplay}
+                        {branch.group}, {branch.phoneDisplay}
                       </p>
                     </div>
                   </div>
@@ -102,6 +102,35 @@ export function FloatingWhatsApp() {
                   />
                 </a>
               ))}
+              <a
+                href={buildWhatsAppUrl(
+                  "Hello Purity Baariu (HABAYA), I would like to make an enquiry.",
+                  SECONDARY_CONTACT.whatsappNumber
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="group flex items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[#011B4C]/[0.04]"
+              >
+                <div className="flex items-start gap-2.5 min-w-0">
+                  <MessageCircle
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#011B4C]"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <p className="font-heading text-sm font-bold text-[#0A0A0A] group-hover:text-[#011B4C] transition-colors truncate">
+                      {SECONDARY_CONTACT.name}
+                    </p>
+                    <p className="text-xs text-[#0A0A0A] truncate">
+                      HABAYA Contact, {SECONDARY_CONTACT.phoneDisplay}
+                    </p>
+                  </div>
+                </div>
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 text-[#011B4C] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
             </div>
           </motion.div>
         )}

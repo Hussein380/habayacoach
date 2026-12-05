@@ -170,11 +170,17 @@ export default function AboutPage() {
                     aria-hidden="true"
                   />
                   <div>
-                    <h3 className="font-heading text-lg font-bold text-[#0A0A0A]">
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#011B4C]">
+                      {branch.group}
+                    </p>
+                    <h3 className="font-heading mt-1 text-lg font-bold text-[#0A0A0A]">
                       {branch.name}
                     </h3>
                     <p className="mt-1 text-sm text-[#0A0A0A]">
                       Location: {branch.address}
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-[#011B4C]">
+                      Contact: {branch.phoneDisplay}
                     </p>
                   </div>
                 </div>

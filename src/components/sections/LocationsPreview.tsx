@@ -42,14 +42,14 @@ export function LocationsPreview() {
                   <div className="flex items-center gap-2 text-[#011B4C]">
                     <MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />
                     <span className="text-xs font-semibold uppercase tracking-[0.14em]">
-                      Branch
+                      {branch.group}
                     </span>
                   </div>
                   <h3 className="font-heading mt-4 text-xl font-bold text-[#0A0A0A]">
-                    {branch.previewLabel}
+                    {branch.name}
                   </h3>
                   <p className="mt-1.5 text-sm text-[#0A0A0A]">
-                    {branch.name}
+                    Location: {branch.address}
                   </p>
                   <div className="mt-4 flex items-center gap-2 text-sm font-medium text-[#0A0A0A]">
                     <Phone

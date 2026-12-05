@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { MessageSquare, Phone } from "lucide-react";
 import { FadeInSection } from "@/components/motion/MotionPrimitives";
-import { COMPANY } from "@/data/site";
+import { COMPANY, SECONDARY_CONTACT } from "@/data/site";
 import { buildWhatsAppUrl } from "@/lib/contact";
 
 export function FinalCtaSection() {
@@ -18,7 +18,13 @@ export function FinalCtaSection() {
               enquiry on WhatsApp.
             </p>
             <p className="pt-1 text-lg font-semibold text-white">
-              Phone: {COMPANY.phoneDisplay}
+              Phone: {COMPANY.phoneDisplay} | {SECONDARY_CONTACT.name}:{" "}
+              <a
+                href={SECONDARY_CONTACT.phoneHref}
+                className="underline hover:text-white/90"
+              >
+                {SECONDARY_CONTACT.phoneDisplay}
+              </a>
             </p>
           </div>
 

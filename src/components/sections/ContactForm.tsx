@@ -11,7 +11,7 @@ import {
   RotateCcw,
   Users,
 } from "lucide-react";
-import { BRANCH_LOCATIONS } from "@/data/site";
+import { BRANCH_LOCATIONS, COMPANY, SECONDARY_CONTACT } from "@/data/site";
 import {
   buildWhatsAppUrl,
   formatContactEnquiryMessage,
@@ -48,6 +48,7 @@ export function ContactForm({
     message: "",
   });
 
+  const [recipient, setRecipient] = useState<"main" | "purity">("main");
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
@@ -79,7 +80,11 @@ export function ContactForm({
 
     setIsSubmitting(true);
     const messageBody = formatContactEnquiryMessage(values);
-    const whatsappUrl = buildWhatsAppUrl(messageBody);
+    const targetNumber =
+      recipient === "purity"
+        ? SECONDARY_CONTACT.whatsappNumber
+        : COMPANY.whatsappNumber;
+    const whatsappUrl = buildWhatsAppUrl(messageBody, targetNumber);
 
     setTimeout(() => {
       setFormattedText(messageBody);
@@ -132,9 +137,12 @@ export function ContactForm({
           Enquiry Ready for WhatsApp
         </h3>
         <p className="mt-2.5 text-sm leading-relaxed text-[#0A0A0A]">
-          Your details have been formatted for our WhatsApp support line
-          (0720 203 435). If WhatsApp did not open automatically, use the button
-          below to send your enquiry.
+          Your details have been formatted for our WhatsApp support line (
+          {recipient === "purity"
+            ? `${SECONDARY_CONTACT.name}, ${SECONDARY_CONTACT.phoneDisplay}`
+            : COMPANY.phoneDisplay}
+          ). If WhatsApp did not open automatically, use the button below to send
+          your enquiry.
         </p>
 
         <div className="mt-5 rounded-md border border-[#E5E7EB] bg-white p-4">
@@ -245,7 +253,7 @@ export function ContactForm({
             aria-describedby={
               errors.phoneNumber ? "phoneNumber-error" : undefined
             }
-            placeholder="e.g. 0720 203 435"
+            placeholder="e.g. 0720203435"
             className={`w-full rounded-md border px-3.5 py-2.5 text-sm text-[#0A0A0A] placeholder:text-neutral-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#011B4C]/20 ${
               errors.phoneNumber
                 ? "border-[#011B4C]"
@@ -350,9 +358,38 @@ export function ContactForm({
         )}
       </div>
 
+      <div>
+        <label
+          htmlFor="recipient"
+          className="block text-sm font-semibold text-[#0A0A0A] mb-1.5"
+        >
+          Send WhatsApp Enquiry To
+        </label>
+        <select
+          id="recipient"
+          name="recipient"
+          value={recipient}
+          onChange={(e) =>
+            setRecipient(e.target.value === "purity" ? "purity" : "main")
+          }
+          className="w-full rounded-md border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm text-[#0A0A0A] transition-colors focus:border-[#011B4C] focus:outline-none focus:ring-2 focus:ring-[#011B4C]/20"
+        >
+          <option value="main">
+            HABAYA Main Desk ({COMPANY.phoneDisplay})
+          </option>
+          <option value="purity">
+            {SECONDARY_CONTACT.name} ({SECONDARY_CONTACT.phoneDisplay})
+          </option>
+        </select>
+      </div>
+
       <div className="pt-1 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-[#0A0A0A]">
-          Submitting opens WhatsApp with your message prefilled for 0720 203 435.
+          Submitting opens WhatsApp with your message prefilled for{" "}
+          {recipient === "purity"
+            ? `${SECONDARY_CONTACT.name} (${SECONDARY_CONTACT.phoneDisplay})`
+            : COMPANY.phoneDisplay}
+          .
         </p>
 
         <button

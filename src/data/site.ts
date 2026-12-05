@@ -8,11 +8,18 @@ import type {
 export const COMPANY = {
   name: "HABAYA",
   category: "Shuttle & Logistics",
-  phoneDisplay: "0720 203 435",
+  phoneDisplay: "0720203435",
   phoneHref: "tel:+254720203435",
   whatsappNumber: "254720203435",
   shortDescription:
-    "Providing passenger shuttle transportation and branch parcel services across Meru, Garissa, Laare and Maua.",
+    "Providing passenger shuttle transportation and branch parcel services between Meru and Garissa Town, with branches in Garissa Town, Laare and Maua.",
+} as const;
+
+export const SECONDARY_CONTACT = {
+  name: "Purity Baariu",
+  phoneDisplay: "0105819846",
+  phoneHref: "tel:+254105819846",
+  whatsappNumber: "254105819846",
 } as const;
 
 export const NAV_ITEMS: NavItem[] = [
@@ -25,34 +32,37 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const BRANCH_LOCATIONS: BranchLocation[] = [
   {
-    id: "meru",
-    name: "Meru & Garissa Town",
-    previewLabel: "Meru (Uchumi)",
-    address: "Uchumi",
+    id: "garissa",
+    group: "Garissa Branch",
+    name: "Garissa Town",
+    previewLabel: "Garissa Town (Uchumi Rd)",
+    address: "Uchumi Rd",
     phoneDisplay: COMPANY.phoneDisplay,
     phoneHref: COMPANY.phoneHref,
     whatsappMessage:
-      "Hello HABAYA, I would like to make an enquiry regarding the Meru and Garissa Town (Uchumi) branch.",
+      "Hello HABAYA, I would like to make an enquiry regarding the Garissa Town branch (Uchumi Rd).",
   },
   {
     id: "laare",
-    name: "Laare Branch",
-    previewLabel: "Laare (Opposite Equity Bank)",
-    address: "Opposite Equity Bank",
+    group: "Meru Branch",
+    name: "Laare",
+    previewLabel: "Laare (Opp Equity)",
+    address: "Opp Equity",
     phoneDisplay: COMPANY.phoneDisplay,
     phoneHref: COMPANY.phoneHref,
     whatsappMessage:
-      "Hello HABAYA, I would like to make an enquiry regarding the Laare Branch (Opposite Equity Bank).",
+      "Hello HABAYA, I would like to make an enquiry regarding the Meru branch at Laare (Opp Equity).",
   },
   {
     id: "maua",
+    group: "Meru Branch",
     name: "Maua Town",
     previewLabel: "Maua Town",
     address: "Maua Town",
     phoneDisplay: COMPANY.phoneDisplay,
     phoneHref: COMPANY.phoneHref,
     whatsappMessage:
-      "Hello HABAYA, I would like to make an enquiry regarding the Maua Town branch.",
+      "Hello HABAYA, I would like to make an enquiry regarding the Meru branch at Maua Town.",
   },
 ];
 
@@ -64,10 +74,10 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       "Provide convenient passenger transportation connecting our service locations.",
     detailedDescription:
-      "HABAYA offers passenger shuttle transportation connecting customers across Meru, Laare, Maua and Garissa. Whether you are travelling between towns for business or personal commitments, our branch teams are ready to assist you with travel enquiries.",
+      "HABAYA offers passenger shuttle transportation operating between Meru and Garissa Town, serving customers through our Garissa Town branch on Uchumi Rd and our Meru branches in Laare and Maua Town.",
     highlights: [
-      "Passenger transport connecting Meru, Laare, Maua and Garissa",
-      "Convenient branch access points in town centres",
+      "Passenger transport operating between Meru and Garissa Town",
+      "Branches at Garissa Town (Uchumi Rd), Laare (Opp Equity) and Maua Town",
       "Direct assistance via phone or WhatsApp for travel enquiries",
     ],
     imageSrc: "/images/habaya-probox.jpg",
@@ -83,7 +93,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       "A convenient way to send and receive parcels through our branch locations.",
     detailedDescription:
-      "Send and receive parcels smoothly through our dedicated branch locations in Meru, Laare and Maua. Contact your nearest branch to confirm drop off and collection details with our team before visiting.",
+      "Send and receive parcels smoothly through our dedicated branches in Garissa Town (Uchumi Rd), Laare (Opp Equity) and Maua Town. Contact your nearest branch to confirm drop off and collection details with our team before visiting.",
     highlights: [
       "Convenient parcel drop off and collection across our branches",
       "Accessible town centre branches for senders and recipients",
@@ -129,7 +139,7 @@ export const WHY_CHOOSE_PILLARS: ValuePillar[] = [
     id: "locations",
     title: "Convenient service locations",
     description:
-      "Accessible branches positioned in Meru (Uchumi), Laare (Opposite Equity Bank) and Maua Town.",
+      "Accessible branches in Garissa Town (Uchumi Rd) and Meru branches in Laare (Opp Equity) and Maua Town.",
     iconName: "map-pin",
   },
   {
@@ -158,7 +168,7 @@ export const WHY_CHOOSE_PILLARS: ValuePillar[] = [
 export const ABOUT_CONTENT = {
   heading: "About HABAYA",
   intro:
-    "HABAYA is a shuttle and logistics business providing passenger transportation and parcel services. We connect customers through our locations in Meru, Garissa and Maua, making it easier to travel and send parcels.",
+    "HABAYA is a shuttle and logistics business providing passenger transportation and parcel services. Operating between Meru and Garissa Town, we serve customers through our Garissa branch on Uchumi Rd and our Meru branches in Laare and Maua.",
   missionTitle: "Our Mission",
   mission:
     "To provide convenient and accessible passenger and parcel services to the communities we serve.",
